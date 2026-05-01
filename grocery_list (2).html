@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Costa Rica - What Do You Want?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 16px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+        
+        .header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 16px;
+        }
+        
+        .person-section {
+            background: #f5f5f5;
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .person-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .person-name {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 15px;
+        }
+        
+        .change-name-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            background: white;
+            color: #667eea;
+            border: 1px solid #667eea;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .input-section {
+            margin-bottom: 16px;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+        
+        input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+            active-color: #667eea;
+        }
+        
+        button:active:not(:disabled) {
+            opacity: 0.8;
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        
+        .stat-box {
+            background: #f5f5f5;
+            padding: 10px 8px;
+            border-radius: 8px;
+        }
+        
+        .stat-number {
+            font-size: 16px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            font-size: 10px;
+            color: #999;
+            margin-top: 3px;
+            text-transform: uppercase;
+        }
+        
+        .categories {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .category {
+            display: none;
+        }
+        
+        .category.has-items {
+            display: block;
+        }
+        
+        .category-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .item {
+            background: #f5f5f5;
+            padding: 12px 14px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+        
+        .item-name {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .item-person {
+            font-size: 11px;
+            color: #999;
+            margin-top: 2px;
+        }
+        
+        .item-delete {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            padding: 8px;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .item-delete:active {
+            color: #e74c3c;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 16px;
+            color: #999;
+        }
+        
+        .empty-state-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .modal-buttons button {
+            flex: 1;
+        }
+        
+        .cancel-btn {
+            background: #e0e0e0 !important;
+            color: #333 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>🛒 Costa Rica Shopping</h1>
+                <p>What do you want from Walmart San José?</p>
+            </div>
+            
+            <div class="content">
+                <!-- Person Section -->
+                <div class="person-section" id="personSection" style="display: none;">
+                    <div class="person-info">
+                        <span>👤</span>
+                        <span class="person-name" id="personName"></span>
+                    </div>
+                    <button class="change-name-btn" onclick="changeName()">Change</button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-number" id="totalCount">0</div>
+                        <div class="stat-label">Total Items</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="groceryCount">0</div>
+                        <div class="stat-label">Groceries</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="alcoholCount">0</div>
+                        <div class="stat-label">Alcohol</div>
+                    </div>
+                </div>
+                
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="input-group">
+                        <input type="text" id="itemInput" placeholder="What do you want?" autocomplete="off">
+                        <button onclick="addItem()">Add</button>
+                    </div>
+                </div>
+                
+                <!-- List -->
+                <div id="listContainer">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📝</div>
+                        <p>No items yet. Start adding!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Name Modal -->
+    <div class="modal" id="nameModal">
+        <div class="modal-content">
+            <div class="modal-title">What's your name?</div>
+            <input type="text" id="modalNameInput" class="modal-input" placeholder="Your name" autocomplete="off">
+            <div class="modal-buttons">
+                <button onclick="saveName()">Save</button>
+                <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let items = [];
+        let personName = '';
+        
+        // Load data on startup
+        function loadData() {
+            const savedName = localStorage.getItem('costaRicaPersonName');
+            const savedItems = localStorage.getItem('costaRicaGroceries');
+            
+            if (savedName) {
+                personName = savedName;
+                showPersonSection();
+            } else {
+                showNameModal();
+            }
+            
+            if (savedItems) {
+                try {
+                    items = JSON.parse(savedItems);
+                } catch (e) {
+                    console.error('Failed to load items');
+                }
+            }
+            
+            render();
+        }
+        
+        // Show name modal
+        function showNameModal() {
+            document.getElementById('nameModal').classList.add('active');
+            document.getElementById('modalNameInput').focus();
+        }
+        
+        // Close modal
+        function closeModal() {
+            document.getElementById('nameModal').classList.remove('active');
+        }
+        
+        // Save name
+        function saveName() {
+            const name = document.getElementById('modalNameInput').value.trim();
+            if (!name) {
+                alert('Please enter your name');
+                return;
+            }
+            
+            personName = name;
+            localStorage.setItem('costaRicaPersonName', name);
+            closeModal();
+            showPersonSection();
+            render();
+            document.getElementById('itemInput').focus();
+        }
+        
+        // Show person section
+        function showPersonSection() {
+            document.getElementById('personSection').style.display = 'flex';
+            document.getElementById('personName').textContent = personName;
+        }
+        
+        // Change name
+        function changeName() {
+            document.getElementById('modalNameInput').value = personName;
+            showNameModal();
+            document.getElementById('modalNameInput').focus();
+        }
+        
+        // Categorize item
+        function categorizeItem(itemName) {
+            const lower = itemName.toLowerCase();
+            
+            const alcoholKeywords = ['beer', 'corona', 'gallo', 'victoria', 'pilsen', 'rum', 'vodka', 'wine', 'whiskey', 'tequila', 'liquor', 'alcohol', 'cerveza', 'ron', 'vino', 'stella', 'heineken', 'cerveza', 'caguama'];
+            
+            for (let keyword of alcoholKeywords) {
+                if (lower.includes(keyword)) {
+                    return 'alcohol';
+                }
+            }
+            
+            const otherKeywords = ['sunscreen', 'lotion', 'soap', 'shampoo', 'toiletries', 'medicines', 'toothpaste', 'deodorant', 'medications'];
+            
+            for (let keyword of otherKeywords) {
+                if (lower.includes(keyword)) {
+                    return 'other';
+                }
+            }
+            
+            return 'groceries';
+        }
+        
+        // Add item
+        function addItem() {
+            const itemName = document.getElementById('itemInput').value.trim();
+            
+            if (!itemName) {
+                return;
+            }
+            
+            const category = categorizeItem(itemName);
+            
+            items.push({
+                id: Date.now(),
+                person: personName,
+                item: itemName,
+                category: category
+            });
+            
+            localStorage.setItem('costaRicaGroceries', JSON.stringify(items));
+            
+            document.getElementById('itemInput').value = '';
+            document.getElementById('itemInput').focus();
+            
+            render();
+        }
+        
+        // Delete item
+        function deleteItem(id) {
+            items = items.filter(item => item.id !== id);
+            localStorage.setItem('costaRicaGroceries', JSON.stringify(items));
+            render();
+        }
+        
+        // Render
+        function render() {
+            const groceries = items.filter(i => i.category === 'groceries');
+            const alcohol = items.filter(i => i.category === 'alcohol');
+            const other = items.filter(i => i.category === 'other');
+            
+            document.getElementById('totalCount').textContent = items.length;
+            document.getElementById('groceryCount').textContent = groceries.length;
+            document.getElementById('alcoholCount').textContent = alcohol.length;
+            
+            if (items.length === 0) {
+                document.getElementById('listContainer').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📝</div>
+                        <p>No items yet. Start adding!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '<div class="categories">';
+            
+            if (groceries.length > 0) {
+                html += `
+                    <div class="category has-items">
+                        <div class="category-title">🥕 Groceries</div>
+                        <div class="items-list">
+                            ${groceries.map(item => `
+                                <div class="item">
+                                    <div>
+                                        <div class="item-name">${item.item}</div>
+                                        <div class="item-person">${item.person}</div>
+                                    </div>
+                                    <button class="item-delete" onclick="deleteItem(${item.id})">×</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (alcohol.length > 0) {
+                html += `
+                    <div class="category has-items">
+                        <div class="category-title">🍺 Alcohol</div>
+                        <div class="items-list">
+                            ${alcohol.map(item => `
+                                <div class="item">
+                                    <div>
+                                        <div class="item-name">${item.item}</div>
+                                        <div class="item-person">${item.person}</div>
+                                    </div>
+                                    <button class="item-delete" onclick="deleteItem(${item.id})">×</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (other.length > 0) {
+                html += `
+                    <div class="category has-items">
+                        <div class="category-title">📦 Other</div>
+                        <div class="items-list">
+                            ${other.map(item => `
+                                <div class="item">
+                                    <div>
+                                        <div class="item-name">${item.item}</div>
+                                        <div class="item-person">${item.person}</div>
+                                    </div>
+                                    <button class="item-delete" onclick="deleteItem(${item.id})">×</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            document.getElementById('listContainer').innerHTML = html;
+        }
+        
+        // Enter key
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('itemInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') addItem();
+            });
+            
+            document.getElementById('modalNameInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') saveName();
+            });
+            
+            loadData();
+        });
+    </script>
+</body>
+</html>
